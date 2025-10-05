@@ -85,7 +85,7 @@ async def get_file_text(filepath: Path) -> str:
 async def get_speech_from_request(
     transcript_request: TtsRequest, bytesio: BytesIO
 ) -> BytesIO:
-    args = transcript_request.model_dump(exclude_none=True)
+    args = transcript_request.model_dump()
     input_text = args.pop("input_text")
     input_path = args.pop("input_path")
     chunk_size = args.pop("chunk_size")
@@ -97,4 +97,5 @@ async def get_speech_from_request(
         **args,
     ) as response:
         async for data in response.iter_bytes(chunk_size):
-            bytesio.write(data)
+            _ = bytesio.write(data)
+    return bytesio

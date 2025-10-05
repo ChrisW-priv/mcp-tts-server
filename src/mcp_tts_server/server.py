@@ -29,7 +29,7 @@ async def generate_speeches(inputs: list[FullRequest]) -> list[Path]:
     async def process_single(input: FullRequest):
         request = TtsRequest(**input.model_dump(exclude={"output_path"}))
         with open(input.output_path, "wb") as f:
-            await get_speech_from_request(request, f)
+            _ = await get_speech_from_request(request, f)
         return input.output_path
 
     return await asyncio.gather(*[process_single(input) for input in inputs])
